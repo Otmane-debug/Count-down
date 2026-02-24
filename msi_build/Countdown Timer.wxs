@@ -1,50 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-    <Product Id="*" Name="Countdown Timer" Language="1033" Version="1.0.0.0" Manufacturer="YourCompany" UpgradeCode="b059ae0d-d8b0-4db8-95de-a3060e9fa1a1">
-        <Package InstallerVersion="200" Compressed="yes" InstallScope="perUser" />
+    <Product Id="*" Name="Countdown Timer" Language="1033" Version="1.0.0.0" Manufacturer="YourCompany" UpgradeCode="5993cd0d-5fb2-420c-8b69-5c378d675aff">
+        <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
         <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
         <MediaTemplate />
 
         <Feature Id="ProductFeature" Title="Countdown Timer" Level="1">
-            <ComponentRef Id="MainExecutable" />
-            <ComponentRef Id="VictoryGif" />
-            <ComponentRef Id="StartupShortcut" />
+            <ComponentRef Id="MainExecutableFile" />
+            <ComponentRef Id="RegistryEntry" />
+            <ComponentRef Id="DesktopShortcut" />
+            <ComponentRef Id="StartMenuShortcut" />
+            <ComponentRef Id="RemoveApplicationFolder" />
         </Feature>
 
         <Directory Id="TARGETDIR" Name="SourceDir">
-            <Directory Id="LocalAppDataFolder">
+            <Directory Id="ProgramFilesFolder">
                 <Directory Id="INSTALLFOLDER" Name="Countdown Timer" />
             </Directory>
+            <Directory Id="DesktopFolder" />
             <Directory Id="ProgramMenuFolder">
                 <Directory Id="ApplicationProgramsFolder" Name="Countdown Timer" />
             </Directory>
-            <Directory Id="StartupFolder" />
         </Directory>
 
         <DirectoryRef Id="INSTALLFOLDER">
-            <Component Id="MainExecutable" Guid="*">
-                <File Id="CountdownExe" Source="dist\Countdown Timer.exe" KeyPath="yes">
-                    <Shortcut Id="desktopShortcut" Directory="DesktopFolder" Name="Countdown Timer" WorkingDirectory="INSTALLFOLDER" Icon="CountdownIcon.exe" IconIndex="0" Advertise="yes" />
-                    <Shortcut Id="startmenuShortcut" Directory="ApplicationProgramsFolder" Name="Countdown Timer" WorkingDirectory="INSTALLFOLDER" Icon="CountdownIcon.exe" IconIndex="0" Advertise="yes" />
-                </File>
+            <Component Id="MainExecutableFile" Guid="*">
+                <File Id="CountdownExe" Source="dist\Countdown Timer.exe" />
             </Component>
-            <Component Id="VictoryGif" Guid="*">
-                <File Id="VictoryGif" Source="dist\victory.gif" />
+        </DirectoryRef>
+
+        <DirectoryRef Id="INSTALLFOLDER">
+            <Component Id="RegistryEntry" Guid="*">
+                <RegistryValue Root="HKLM" Key="Software\Countdown Timer" Name="Installed" Type="string" Value="1" KeyPath="yes" />
+            </Component>
+        </DirectoryRef>
+
+        <DirectoryRef Id="DesktopFolder">
+            <Component Id="DesktopShortcut" Guid="*">
+                <Shortcut Id="DesktopShortcut" Name="Countdown Timer" Target="[INSTALLFOLDER]Countdown Timer.exe" WorkingDirectory="INSTALLFOLDER" />
+                <RegistryValue Root="HKCU" Key="Software\Countdown Timer" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
             </Component>
         </DirectoryRef>
 
         <DirectoryRef Id="ApplicationProgramsFolder">
-            <Component Id="StartupShortcut" Guid="*">
-                <RegistryValue Root="HKCU" Key="Software\Countdown Timer" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+            <Component Id="StartMenuShortcut" Guid="*">
+                <Shortcut Id="StartMenuShortcut" Name="Countdown Timer" Target="[INSTALLFOLDER]Countdown Timer.exe" WorkingDirectory="INSTALLFOLDER" />
                 <Shortcut Id="UninstallShortcut" Name="Uninstall Countdown Timer" Target="[SystemFolder]msiexec.exe" Arguments="/x [ProductCode]" />
+                <RegistryValue Root="HKCU" Key="Software\Countdown Timer" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
             </Component>
         </DirectoryRef>
 
-        <DirectoryRef Id="DesktopFolder" />
+        <DirectoryRef Id="ApplicationProgramsFolder">
+            <Component Id="RemoveApplicationFolder" Guid="*">
+                <RemoveFolder Id="RemoveApplicationFolderOnUninstall" On="uninstall" />
+                <RegistryValue Root="HKCU" Key="Software\Countdown Timer" Name="RemoveFolder" Type="integer" Value="1" KeyPath="yes" />
+            </Component>
+        </DirectoryRef>
 
-        <Icon Id="CountdownIcon.exe" SourceFile="icon.ico" />
-
-        <UIRef Id="WixUI_InstallDir" />
-        <WixVariable Id="WixUILicenseRtf" Value="LICENSE.rtf" />
+        <UI>
+            <ProgressText Action="InstallFiles">Installing files...</ProgressText>
+        </UI>
     </Product>
 </Wix>
