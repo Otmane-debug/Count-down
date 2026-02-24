@@ -1,0 +1,73 @@
+{
+  "application": {
+    "name": "Countdown Timer",
+    "version": "1.0.0.0",
+    "publisher": "Your Company Name",
+    "description": "Une application de compte à rebours moderne avec interface graphique élégante",
+    "longDescription": "Countdown Timer est une application de compte à rebours personnalisable avec une interface moderne et élégante. Parfait pour les projets, les tâches ou tout ce qui nécessite un décompte du temps.",
+    "homepage": "https://github.com/yourusername/countdown-timer",
+    "supportUrl": "https://github.com/yourusername/countdown-timer/issues",
+    "privacyUrl": "https://github.com/yourusername/countdown-timer/blob/main/PRIVACY_POLICY.md"
+  },
+  "features": [
+    "Compte à rebours personnalisable (jours, heures, minutes, secondes)",
+    "Interface élégante avec thème sombre",
+    "Pause et reprise du compte à rebours",
+    "Sauvegarde automatique",
+    "Reprise après redémarrage",
+    "Affichage de l'heure actuelle en temps réel",
+    "Compensation de temps automatique",
+    "Animation de victoire personnalisée",
+    "Lancement automatique au démarrage"
+  ],
+  "systemRequirements": {
+    "os": "Windows 10/11",
+    "minimumVersion": "1909",
+    "architecture": ["x64", "x86"],
+    "ram": "256 MB",
+    "disk": "50 MB"
+  },
+  "msi": {
+    "productCode": "*",
+    "upgradeCode": "PUT-GUID-HERE",
+    "installScope": "perUser",
+    "shortcutLocations": [
+      "Desktop",
+      "Start Menu",
+      "Startup"
+    ]
+  },
+  "microsoftStore": {
+    "category": "Productivity",
+    "subcategory": "Utilities",
+    "ageRating": "General",
+    "contentRating": "General"
+  },
+  "releaseNotes": {
+    "version": "1.0.0",
+    "date": "2026-02-24",
+    "changes": [
+      "Lancement initial",
+      "Application complète avec interface GUI",
+      "Sauvegarde et récupération automatiques",
+      "Interface entièrement centrée"
+    ]
+  },
+  "screenshots": {
+    "required": 1,
+    "recommended": 3,
+    "dimensions": "1920x1080",
+    "format": "PNG or JPG"
+  },
+  "icons": {
+    "appIcon": {
+      "size": "300x300",
+      "format": "PNG",
+      "file": "icon.ico"
+    }
+  },
+  "signing": {
+    "codeSigningRequired": false,
+    "recommendedCertificate": "Authenticode from Microsoft or recognized authority"
+  }
+}
