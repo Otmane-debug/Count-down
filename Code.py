@@ -11,7 +11,7 @@ class CountdownApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Countdown Timer")
-        self.root.geometry("500x500")
+        self.root.geometry("500x400")
         self.root.configure(bg="#1e1e1e")
         
         # Configuration fichier de sauvegarde
@@ -60,47 +60,47 @@ class CountdownApp:
         
         # Titre
         title_label = ttk.Label(main_frame, text="Countdown Timer", style='Title.TLabel')
-        title_label.pack(pady=(0, 20))
+        title_label.pack(pady=(0, 20), anchor='center')
         
         # Affichage de l'heure et date actuelle
         self.datetime_label = ttk.Label(main_frame, text="", style='DateTime.TLabel')
-        self.datetime_label.pack(pady=(0, 20))
+        self.datetime_label.pack(pady=(0, 20), anchor='center')
         
         # Affichage du countdown
         self.countdown_display = ttk.Label(main_frame, text="00:00:00:00", style='Time.TLabel')
-        self.countdown_display.pack(pady=(0, 30))
+        self.countdown_display.pack(pady=(0, 30), anchor='center')
         
         # Frame pour les contrôles
         control_frame = ttk.Frame(main_frame)
-        control_frame.pack(fill=tk.X, pady=(0, 20))
+        control_frame.pack(anchor='center', pady=(0, 20))
         
         # Jour
-        ttk.Label(control_frame, text="Jour:").grid(row=0, column=0, sticky=tk.W, pady=5)
+        ttk.Label(control_frame, text="Jour:").grid(row=0, column=0, sticky=tk.E, pady=5, padx=(0, 5))
         self.day_var = tk.StringVar(value="0")
         self.day_spinbox = ttk.Spinbox(control_frame, from_=0, to=365, textvariable=self.day_var, width=5)
         self.day_spinbox.grid(row=0, column=1, sticky=tk.W, padx=(0, 20))
         
         # Heure
-        ttk.Label(control_frame, text="Heure:").grid(row=0, column=2, sticky=tk.W, pady=5)
+        ttk.Label(control_frame, text="Heure:").grid(row=0, column=2, sticky=tk.E, pady=5, padx=(0, 5))
         self.hour_var = tk.StringVar(value="0")
         self.hour_spinbox = ttk.Spinbox(control_frame, from_=0, to=23, textvariable=self.hour_var, width=5)
         self.hour_spinbox.grid(row=0, column=3, sticky=tk.W, padx=(0, 20))
         
         # Minute
-        ttk.Label(control_frame, text="Minute:").grid(row=1, column=0, sticky=tk.W, pady=5)
+        ttk.Label(control_frame, text="Minute:").grid(row=1, column=0, sticky=tk.E, pady=5, padx=(0, 5))
         self.minute_var = tk.StringVar(value="0")
         self.minute_spinbox = ttk.Spinbox(control_frame, from_=0, to=59, textvariable=self.minute_var, width=5)
         self.minute_spinbox.grid(row=1, column=1, sticky=tk.W, padx=(0, 20))
         
         # Seconde
-        ttk.Label(control_frame, text="Seconde:").grid(row=1, column=2, sticky=tk.W, pady=5)
+        ttk.Label(control_frame, text="Seconde:").grid(row=1, column=2, sticky=tk.E, pady=5, padx=(0, 5))
         self.second_var = tk.StringVar(value="0")
         self.second_spinbox = ttk.Spinbox(control_frame, from_=0, to=59, textvariable=self.second_var, width=5)
         self.second_spinbox.grid(row=1, column=3, sticky=tk.W, padx=(0, 20))
         
         # Frame pour les boutons
         button_frame = ttk.Frame(main_frame)
-        button_frame.pack(fill=tk.X, pady=(20, 0))
+        button_frame.pack(anchor='center', pady=(20, 0))
         
         # Bouton Commencer
         self.start_button = ttk.Button(button_frame, text="Commencer", command=self.start_countdown)
