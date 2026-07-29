@@ -1,3 +1,5 @@
+![alt text](https://github.com/Otmane-debug/Count-down/blob/main/App.png)
+
 # ⏱️ Countdown Timer
 
 Une application de compte à rebours moderne avec interface graphique, reprise automatique après redémarrage et lancement au démarrage de Windows.
