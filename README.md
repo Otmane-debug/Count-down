@@ -1,8 +1,6 @@
-![alt text](https://github.com/Otmane-debug/Count-down/blob/main/App.png)
-
 # ⏱️ Countdown Timer
 
-Une application de compte à rebours moderne avec interface graphique, reprise automatique après redémarrage et lancement au démarrage de Windows.
+Une application de compte à rebours moderne avec interface graphique et reprise automatique après redémarrage.
 
 ## 📋 Caractéristiques
 
@@ -13,48 +11,48 @@ Une application de compte à rebours moderne avec interface graphique, reprise a
 - **Reprise après redémarrage** : Le countdown continue automatiquement même après fermeture/redémarrage
 - **Compensation de temps** : Le temps écoulé pendant l'arrêt est automatiquement compensé
 - **Victoire animée** : Affiche un GIF de célébration à la fin du compte à rebours
-- **Lancement automatique** : L'application se lance au démarrage de votre session Windows
 - **Affichage de l'heure actuelle** : L'heure et la date du système sont affichées en temps réel
 
 ## 🚀 Installation
 
 ### Prérequis
 
-- **Python 3.x** (testé avec Python 3.13)
 - **Windows 10/11**
+- Aucun prérequis manuel : Python est détecté et installé automatiquement si nécessaire.
 
 ### Étapes d'installation
 
-1. **Ouvrir le dossier du projet**
-   ```
-   cd "Count down"
-   ```
+1. **Double-cliquer sur `build_exe.bat`** (ou directement sur `build_exe.vbs` pour un lancement sans le moindre flash de terminal)
 
-2. **Exécuter le fichier d'installation**
-   ```
-   build_exe.bat
-   ```
+   Une fenêtre graphique s'ouvre et effectue automatiquement, avec une barre de progression :
+   - ✅ Vérification / installation silencieuse de Python si absent
+   - ✅ Installation des dépendances Python (`requirements.txt`)
+   - ✅ Création de l'exécutable standalone (`dist/Countdown Timer.exe`)
+   - ✅ Création d'un raccourci **"Countdown Timer"** sur le Bureau
 
-   Ce script fera automatiquement :
-   - ✅ Installation des dépendances Python (requirements.txt)
-   - ✅ Création de l'exécutable standalone
-   - ✅ Configuration du lancement automatique au démarrage Windows
+2. **Une fois terminé**, cliquez sur "Lancer l'application" dans la fenêtre d'installation, ou utilisez le raccourci créé sur le Bureau.
 
-3. **L'application sera disponible dans le dossier `dist/`**
+En cas d'erreur à n'importe quelle étape, une fenêtre de message s'affiche avec la cause et, si besoin, le chemin d'un fichier log détaillé (`build_logs/`).
+
+### Désinstallation
+
+Exécutez `uninstall.bat` : il ferme l'application si elle tourne, supprime le raccourci Bureau et le dossier `dist/` (après confirmation).
 
 ## 📁 Structure du projet
 
 ```
-Count down/
+Count-down-main/
 ├── Code.py                    # Code source Python principal
-├── build_exe.bat              # Script d'installation et compilation
-├── Countdown Timer.spec       # Configuration PyInstaller
+├── build_exe.bat              # Point d'entree : lance l'installeur GUI
+├── build_exe.vbs              # Lance build_gui.ps1 sans aucune fenetre console
+├── build_gui.ps1              # Logique d'installation (Python, pip, PyInstaller, raccourci)
+├── uninstall.bat              # Desinstallation (raccourci + dossier dist)
 ├── countdown_config.json      # Fichier de configuration (généré automatiquement)
 ├── requirements.txt           # Dépendances Python
 ├── README.md                  # Ce fichier
 ├── icon.ico                   # Icône de l'application
 ├── victory.gif                # GIF de victoire
-└── build/                     # Fichiers de compilation (généré)
+└── dist/                      # Executable genere (build_exe.bat)
 ```
 
 ## 🎮 Utilisation
@@ -102,22 +100,17 @@ Ce fichier est généré automatiquement et contient :
 - **countdown_running** : Statut du countdown (true/false)
 - **last_saved** : Timestamp du dernier enregistrement
 
-### Lancement automatique
-
-Pour **désactiver** le lancement automatique :
-1. Ouvrez les **Paramètres Windows**
-2. Allez à **Applications** → **Démarrage**
-3. Désactivez **Countdown Timer**
-
-Pour **réactiver** : relancez `build_exe.bat`
-
 ## 🐛 Dépannage
 
-### L'application ne se lance pas au démarrage
+### Une fenêtre d'erreur apparaît pendant l'installation
 
-- Vérifiez que `build_exe.bat` a été exécuté avec succès
-- Vérifiez les Paramètres Windows → Applications → Démarrage
+- Le message indique la cause et, si disponible, le chemin d'un log détaillé dans `build_logs/`
+- Relancez `build_exe.bat` après avoir corrigé le problème (ex. connexion internet pour le téléchargement de Python)
+
+### Le raccourci Bureau ne fonctionne pas
+
 - Vérifiez que le fichier `Countdown Timer.exe` existe dans le dossier `dist/`
+- Relancez `build_exe.bat` pour régénérer le raccourci
 
 ### Le GIF de victoire n'apparaît pas
 
@@ -134,7 +127,8 @@ Pour **réactiver** : relancez `build_exe.bat`
 | Fichier | Description |
 |---------|-------------|
 | `Code.py` | Code source Python |
-| `build_exe.bat` | Installation et compilation |
+| `build_exe.bat` / `build_exe.vbs` / `build_gui.ps1` | Installation (GUI) et compilation |
+| `uninstall.bat` | Désinstallation |
 | `requirements.txt` | Dépendances Python |
 | `countdown_config.json` | Configuration sauvegardée |
 | `victory.gif` | Animation victoire |
@@ -155,13 +149,13 @@ Utilisation personnelle
 
 Si vous rencontrez un problème :
 
-1. Vérifiez que Python 3.x et les dépendances sont installés
-2. Assurez-vous que tous les fichiers sont présents
+1. Vérifiez votre connexion internet (nécessaire si Python doit être installé)
+2. Assurez-vous que tous les fichiers du projet sont présents
 3. Relancez `build_exe.bat` pour réinstaller complètement
 
 ---
 
 **Créé le** : 24/02/2026
 **Par**: Otmane Sajid
-**Dernière mise à jour** : 24/02/2026  
-**Version** : 1.0
+**Dernière mise à jour** : 23/08/2026
+**Version** : 2.0

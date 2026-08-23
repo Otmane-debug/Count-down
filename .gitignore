@@ -1,0 +1,6 @@
+dist/
+build/
+build_logs/
+*.spec
+__pycache__/
+countdown_config.json
