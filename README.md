@@ -1,5 +1,5 @@
 # ⏱️ Countdown Timer
-![alt text]([chrome-capture-2023-6-4.png](https://github.com/Otmane-debug/Count-down/blob/main/images/App.png))
+![alt text](images/App.png)
 Une application de compte à rebours moderne avec interface graphique et reprise automatique après redémarrage.
 
 ## 📋 Caractéristiques
