@@ -1,5 +1,6 @@
 # ⏱️ Countdown Timer
 ![alt text](images/App.png)
+
 Une application de compte à rebours moderne avec interface graphique et reprise automatique après redémarrage.
 
 ## 📋 Caractéristiques
